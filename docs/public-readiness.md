@@ -10,7 +10,9 @@ are preserved; their prototype commit IDs do not refer to this public repository
 
 This is public GitHub pre-release preparation, not npm publication, a stable API
 promise, or replacement of the older m8-js repository. `private: true` remains
-intentional. No GitHub repository has been created and no commits have been pushed.
+intentional. The public repository is https://github.com/whitlockjc/m8-ts. The initial code
+drop is commit 94f3a77; subsequent commits record publication upkeep and fixes.
+The required m8-lib revision 3a4cf8a is public. npm publishing remains disabled.
 
 ## Prepared
 
@@ -35,21 +37,21 @@ working checkout's generated files. This does not substitute for running GitHub
 Actions on Linux/Node 24. Existing runtime, fixture, portable-conformance and
 installed-package coverage remains in place.
 
-Before public publication:
+Publication state (2026-12-03):
 
-1. Publish m8-lib through the exact revision in `scripts/source.cjs`. The public
-   remote was at `21da670` during preparation, behind required `3a4cf8a`. Until
-   that commit is reachable, documented fresh setup, pinned research links and CI
-   cannot work for public consumers. Do not weaken the pin to hide this gap.
-2. Create the public m8-ts repository and push the single-commit code drop only
-   when authorized. The local repository intentionally has no prototype history.
-3. Observe the first hosted CI run on both configured runtimes before announcing
-   verified Linux/Node 24 support. Repository protection/settings are separate
-   hosted configuration, not provided by committing a workflow.
-4. Review the final public contents and history. A local heuristic scan found no
-   common private-key, GitHub-token or AWS-key patterns in tracked files/history;
-   it is not an exhaustive secret or security audit. No user-specific home-directory paths were found in the scanned baseline.
-   Historical research remains preserved.
+1. The exact pinned m8-lib revision `3a4cf8a` has been pushed and verified through
+   GitHub. Public consumers and CI can now check out the required canonical inputs.
+2. The public m8-ts repository was created and the parentless `94f3a77` code drop
+   pushed. The prototype's Git history was not imported. Follow-up commits are
+   ordinary public maintenance history.
+3. Hosted verification runs on Linux with Node.js 22 and 24. Check the
+   [current workflow results](https://github.com/whitlockjc/m8-ts/actions/workflows/verify.yml)
+   for the exact commit being consumed; configured CI and local tests alone are
+   not proof of a successful hosted run. Repository protection/settings remain
+   separate hosted configuration.
+4. A local heuristic scan found no common private-key, GitHub-token or AWS-key
+   patterns in the prepared source/history. It is not an exhaustive security
+   audit. Historical research files remain preserved.
 
 An npm release, final version policy, hosted API site and broader platform matrix
 are separate decisions. Public GitHub users can build the library and install a
@@ -113,6 +115,6 @@ provenance notes, and text-only whitespace normalization. CSV evidence rows were
 compared before/after normalization and are identical. No prototype Git objects
 or refs were copied.
 
-The pinned m8-lib commit was checked through GitHub on 2026-12-03 and was not
-publicly reachable. It must be published before this repository's clean setup
-and hosted CI can succeed. No push or GitHub repository creation was performed.
+The pinned m8-lib commit was initially unavailable publicly. The publication
+steps above subsequently made it reachable and created the public m8-ts
+repository. The local verification record above predates hosted CI.
