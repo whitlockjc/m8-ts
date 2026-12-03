@@ -1,0 +1,94 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "src/index.ts"
+  ],
+  "name": "M8 TypeScript API",
+  "readme": "docs/README.md",
+  "projectDocuments": [
+    "docs/contracts.md",
+    "docs/coverage.md",
+    "docs/scale-guide.md",
+    "docs/song-guide.md",
+    "docs/theme-guide.md",
+    "docs/modulator-guide.md",
+    "docs/instrument-guide.md",
+    "docs/table-guide.md",
+    "docs/display-guide.md",
+    "docs/schema-context-guide.md",
+    "docs/file-format-guide.md"
+  ],
+  "outputs": [
+    {
+      "name": "html",
+      "path": "docs/api"
+    },
+    {
+      "name": "json",
+      "path": "docs/api-model.json"
+    }
+  ],
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "excludeInternal": true,
+  "categorizeByGroup": false,
+  "categoryOrder": [
+    "Guides",
+    "File Operations",
+    "Display",
+    "Scales",
+    "Songs",
+    "Instruments",
+    "Modulators",
+    "Sequencing",
+    "Mixer and Effects",
+    "MIDI",
+    "Themes",
+    "Values and Metadata",
+    "Errors",
+    "Utilities",
+    "*"
+  ],
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": false
+  },
+  "visibilityFilters": {
+    "inherited": true,
+    "external": false
+  },
+  "validation": {
+    "invalidLink": true,
+    "notExported": true
+  },
+  "disableSources": true,
+  "searchInDocuments": true,
+  "useFirstParagraphOfCommentAsSummary": true,
+  "alwaysCreateEntryPointModule": false,
+  "treatWarningsAsErrors": true,
+  "intentionallyNotExported": [
+    "Catalog",
+    "FileKind",
+    "Instrument601",
+    "Instrument602",
+    "NumericKey",
+    "Scale401",
+    "Song650",
+    "Song662",
+    "Theme102",
+    "__object.sequencing_6_5_0_fx_command",
+    "FilterChoice",
+    "collectionSizes",
+    "destinations",
+    "__object.sequencing_6_5_0_note",
+    "instrumentCommands",
+    "modFxCatalogs",
+    "OtherInstrumentInputs",
+    "SchemaVersion"
+  ],
+  "defaultCategory": "Guides",
+  "plugin": [
+    "./scripts/docs-theme.mjs"
+  ],
+  "theme": "m8"
+}

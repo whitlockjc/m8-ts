@@ -1,0 +1,7 @@
+node_modules/
+generated/
+dist/
+.DS_Store
+docs/api/
+docs/api-model.json
+*.tgz

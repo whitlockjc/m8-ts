@@ -1,0 +1,66 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    defaults:
+      run:
+        working-directory: m8-ts
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: m8-ts
+          persist-credentials: false
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Resolve pinned schema revision
+        id: schema
+        run: echo "revision=$(node -p 'require("./scripts/source.cjs").baseRevision')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: whitlockjc/m8-lib
+          ref: ${{ steps.schema.outputs.revision }}
+          path: m8-lib
+          persist-credentials: false
+      - name: Install Kaitai Struct compiler 0.11
+        run: |
+          curl --fail --location --retry 3 --output /tmp/kaitai.deb https://github.com/kaitai-io/kaitai_struct_compiler/releases/download/0.11/kaitai-struct-compiler_0.11_all.deb
+          echo '28d6b6ec917e394ed41cb6f62169a8f6b584d9a5242cbe0785b0568d95e032ea  /tmp/kaitai.deb' | sha256sum --check
+          sudo apt-get update
+          sudo apt-get install -y /tmp/kaitai.deb
+          kaitai-struct-compiler --version
+      - name: Install and verify canonical inputs
+        working-directory: m8-lib
+        run: |
+          npm ci
+          npm run verify
+      - name: Install and verify library
+        run: |
+          npm ci
+          npm run verify
+      - name: Prepare reviewable tarball
+        if: matrix.node == '22'
+        run: npm pack --ignore-scripts
+      - name: Upload package and API reference
+        if: matrix.node == '22'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: m8-ts-review
+          path: |
+            m8-ts/*.tgz
+            m8-ts/docs/api/
+          if-no-files-found: error

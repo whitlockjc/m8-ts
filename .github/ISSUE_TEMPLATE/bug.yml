@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reader, writer, editing, or interchange problem.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Library revision and Node.js version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include schema/firmware versions when known. Only share files you can make public.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Include structured error details and paths when applicable.
+    validations:
+      required: true

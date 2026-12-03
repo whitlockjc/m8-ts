@@ -1,0 +1,58 @@
+{
+  "name": "m8-ts",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "scripts": {
+    "generate": "node scripts/generate.cjs",
+    "build": "npm run generate && tsc && node scripts/package-types.cjs",
+    "test": "npm run build && node --test test/*.test.cjs && npm run test:package",
+    "verify": "npm test && npm run docs:render",
+    "example:hypersynth": "npm run build && node examples/hypersynth.cjs",
+    "docs:generate": "npm run build && npm run docs:render",
+    "docs:render": "typedoc && node scripts/check-docs.cjs",
+    "docs:serve": "python3 -m http.server 4178 --bind 127.0.0.1 --directory docs/api",
+    "prepack": "npm run build",
+    "test:package": "node --test test/package-boundary.cjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "kaitai-struct": "0.11.0",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "typedoc": "0.28.20",
+    "typescript": "5.9.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src/**/*.js",
+    "dist/src/**/*.d.ts",
+    "dist/generated/**/*.js",
+    "dist/generated/**/*.d.ts",
+    "generated/*.js",
+    "generated/registry.json",
+    "generated/defaults.json",
+    "generated/object-format.json"
+  ],
+  "description": "Read, edit, and write Dirtywave M8 files with schema-backed TypeScript and JavaScript APIs.",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whitlockjc/m8-ts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/whitlockjc/m8-ts/issues"
+  },
+  "homepage": "https://github.com/whitlockjc/m8-ts#readme"
+}
