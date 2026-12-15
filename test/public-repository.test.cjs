@@ -8,7 +8,8 @@ const root=path.resolve(__dirname,'..');
 test('public package identity and license are consistent',()=>{
  const pkg=require('../package.json'),lock=require('../package-lock.json');
  assert.equal(pkg.name,'m8-ts');assert.equal(lock.name,pkg.name);assert.equal(lock.packages[''].name,pkg.name);
- assert.equal(pkg.private,true);assert.equal(pkg.license,'Apache-2.0');
+ assert.notEqual(pkg.private,true);assert.equal(pkg.license,'Apache-2.0');
+ assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
  assert.deepEqual(lock.packages[''].engines,pkg.engines);
  assert.match(fs.readFileSync(path.join(root,'LICENSE'),'utf8'),/Apache License/);
  assert.equal(require('../scripts/source.cjs').baseRevision.length,40);

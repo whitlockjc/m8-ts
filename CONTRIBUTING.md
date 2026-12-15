@@ -40,6 +40,9 @@ cases and binary fixtures. Both must change deliberately after reviewing canonic
 changes. Do not update the digest merely to silence a mismatch. Publish the pinned
 canonical commit before a public m8-ts revision references it.
 
+See the [release procedure](docs/releasing.md) for annotated tags, verified npm
+tarballs, and GitHub Release assets.
+
 ## Reports and Pull Requests
 
 For bugs, include the library revision, runtime version, file schema and firmware

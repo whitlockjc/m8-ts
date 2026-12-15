@@ -27,6 +27,9 @@ jobs:
       - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
         with:
           node-version: ${{ matrix.node }}
+      - name: Verify release tag matches package version
+        if: github.ref_type == 'tag'
+        run: node -e 'const expected = "v" + require("./package.json").version; if (process.env.GITHUB_REF_NAME !== expected) throw new Error("Expected tag " + expected)'
       - name: Resolve pinned schema revision
         id: schema
         run: echo "revision=$(node -p 'require("./scripts/source.cjs").baseRevision')" >> "$GITHUB_OUTPUT"
@@ -49,18 +52,17 @@ jobs:
           npm ci
           npm run verify
       - name: Install and verify library
+        env:
+          M8_VERIFIED_PACKAGE_DIR: verified-package
         run: |
           npm ci
           npm run verify
-      - name: Prepare reviewable tarball
-        if: matrix.node == '22'
-        run: npm pack --ignore-scripts
       - name: Upload package and API reference
         if: matrix.node == '22'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: m8-ts-review
           path: |
-            m8-ts/*.tgz
+            m8-ts/verified-package/*.tgz
             m8-ts/docs/api/
           if-no-files-found: error

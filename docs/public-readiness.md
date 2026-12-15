@@ -1,5 +1,15 @@
 # Public GitHub Readiness
 
+## 0.1.0 Release Preparation
+
+The package metadata now permits registry publication. GitHub Verify remains
+read-only and uploads the tarball exercised by the installed-package test.
+Publication steps are documented in the [release procedure](releasing.md).
+The December 14, 2026 production-only audit reported zero findings. The TypeDoc
+development advisories below remain open, and TypeDoc 0.28.20 is still the
+latest stable version reviewed for this release.
+The preparation below records the original public repository handoff.
+
 ## Scope
 
 The active project is **m8-ts**, prepared as a fresh Git repository in the m8-ts

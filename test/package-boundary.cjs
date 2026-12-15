@@ -38,7 +38,8 @@ test('installed tarball exposes only the root API with complete runtime and decl
   assert.equal(packedDefaults['instrument/6.0.2/hyp'].data.parameters.shape,0);
   assert.ok(!files.some(f=>f.endsWith('.yaml')), 'No YAML parsing or fixture data required at runtime');
   const manifest=JSON.parse(fs.readFileSync(path.join(installed,'package.json')));
-  assert.equal(manifest.private,true);assert.deepEqual(Object.keys(manifest.exports),['.']);
+  assert.equal(manifest.version,require('../package.json').version);
+  assert.notEqual(manifest.private,true);assert.deepEqual(Object.keys(manifest.exports),['.']);
   assert.equal(manifest.dependencies['kaitai-struct'],'0.11.0');
   const fixtures=[];
   for(const firmware of ['6.5.x','6.6.x']){
@@ -139,6 +140,11 @@ ${forbidden.map(p=>`// @ts-expect-error Unsupported package subpath.\nimport * a
    const program=ts.createProgram([file],{strict:true,noEmit:true,noUncheckedIndexedAccess:true,skipLibCheck:false,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.NodeNext,moduleResolution:ts.ModuleResolutionKind.NodeNext});
    assert.deepEqual(ts.getPreEmitDiagnostics(program).map(d=>ts.flattenDiagnosticMessageText(d.messageText,'\n')),[]);
    assert.ok(!program.getSourceFiles().some(f=>f.fileName.startsWith(path.join(repo,'src')+path.sep)||f.fileName.startsWith(path.join(repo,'dist')+path.sep)),'Declarations must resolve inside the installed artifact');
+  }
+  if(process.env.M8_VERIFIED_PACKAGE_DIR){
+   const destination=path.resolve(process.env.M8_VERIFIED_PACKAGE_DIR);
+   fs.mkdirSync(destination,{recursive:true});
+   fs.copyFileSync(path.join(temp,packed.filename),path.join(destination,packed.filename));
   }
  } finally {fs.rmSync(temp,{recursive:true,force:true});}
 });

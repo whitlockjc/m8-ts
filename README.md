@@ -4,7 +4,8 @@ A TypeScript and JavaScript library for Dirtywave M8 Song, Instrument,
 Scale and Theme files. It supports the registered 6.5.x and 6.6.x layouts using
 canonical Kaitai schemas and fixtures in the sibling `m8-lib` repository.
 This is an independent community project, not affiliated with or endorsed by
-Dirtywave. The API is pre-release and may change. This repository is distinct
+Dirtywave. The package-root API is still evolving. During `0.x`, breaking changes
+require a minor version bump and release notes. This repository is distinct
 from the older m8-js implementation. It begins with a source code drop; prototype
 Git history is not part of this repository.
 
@@ -44,13 +45,20 @@ arbitrary Kaitai schemas.
 
 ## Use in Another Project
 
-There is no npm-registry release yet; `private: true` prevents accidental npm
-publishing and does not prevent public GitHub access. Build a local tarball:
+Once the GitHub release is available, install its built npm tarball:
+
+```sh
+npm install https://github.com/whitlockjc/m8-ts/releases/download/v0.1.0/m8-ts-0.1.0.tgz
+```
+
+Once published to npm, the same version is available via `npm install m8-ts@0.1.0`.
+To install from source, follow the build setup above from the `v0.1.0` checkout
+and pack it locally:
 
 ```sh
 npm pack
 # In your consuming project:
-npm install /absolute/path/to/m8-ts-0.0.0.tgz
+npm install /absolute/path/to/m8-ts-0.1.0.tgz
 ```
 
 The installed tarball includes runtime code, declarations and generated data; it
@@ -165,7 +173,7 @@ Use `display.hex`, `display.decimal` and `display.boolean` for generic formattin
 Domain-specific getters retain units or context, such as `tuneDisplay` and
 `scale.noteDisplay(index, key)`. Theme colors are top-level Color objects; RGB is
 the stored representation. HSV conversion is quantized and does not model the
-M8 editor's transient state. See the [Theme guide](docs/theme-guide.md).
+M8 editor's transient state. See the [Theme guide](https://github.com/whitlockjc/m8-ts/blob/main/docs/theme-guide.md).
 
 ## Metadata, Schemas, and Low-Level Inspection
 
@@ -211,7 +219,7 @@ console.log(scale.tune); // 442: rejected edits leave state unchanged
 indices relative to `context`; `expected` explains how to correct the input.
 Wrong reader argument types use this error. Malformed bytes and unsupported file
 layouts use `M8ReadError` categories. Causes are retained where applicable, and
-caller getter exceptions propagate unchanged. See [behavioral contracts](docs/contracts.md)
+caller getter exceptions propagate unchanged. See [behavioral contracts](https://github.com/whitlockjc/m8-ts/blob/main/docs/contracts.md)
 for exact categories, path rules and public error-constructor validation.
 
 ## Guides and Generated API Reference
@@ -223,23 +231,23 @@ npm run docs:serve
 
 Open [the local API site](http://127.0.0.1:4178/) while the server is running.
 `docs:render` regenerates documentation from the existing build; `docs:generate`
-also rebuilds the reader. Guides cover [Song](docs/song-guide.md),
-[Instruments](docs/instrument-guide.md), [modulators](docs/modulator-guide.md),
-[Table and FX](docs/table-guide.md), [Scale](docs/scale-guide.md),
-[Theme](docs/theme-guide.md), and [shared display helpers](docs/display-guide.md).
+also rebuilds the reader. Guides cover [Song](https://github.com/whitlockjc/m8-ts/blob/main/docs/song-guide.md),
+[Instruments](https://github.com/whitlockjc/m8-ts/blob/main/docs/instrument-guide.md), [modulators](https://github.com/whitlockjc/m8-ts/blob/main/docs/modulator-guide.md),
+[Table and FX](https://github.com/whitlockjc/m8-ts/blob/main/docs/table-guide.md), [Scale](https://github.com/whitlockjc/m8-ts/blob/main/docs/scale-guide.md),
+[Theme](https://github.com/whitlockjc/m8-ts/blob/main/docs/theme-guide.md), and [shared display helpers](https://github.com/whitlockjc/m8-ts/blob/main/docs/display-guide.md).
 
 `npm run verify` builds, exercises fixtures and API contracts, runs documentation
 examples, checks an installed tarball, and generates the reference with link and
-page-size checks. The package remains private with root-only exports. `npm pack`
+page-size checks. The package exposes only its root entry point. `npm pack`
 builds the runtime and declaration files; generated docs, source and research
 artifacts are not included in the tarball.
 
 ## Boundaries and History
 
 Standalone Scale, Theme, Sampler, Wavsynth, Macrosynth, FMSynth, Hypersynth, External, MIDI Out and None writing are implemented; `writeSong` writes loaded, edited and newly constructed Songs, preserving unchanged files byte-for-byte. Firmware conversion remains deferred. One authored Song has device load/play/save/reload evidence. Source bytes are not edited output. Fresh constructors use the canonical, fixture-backed defaults with validated overrides; opaque baseline bytes remain explicit library authoring choices.
-See [coverage](docs/coverage.md) and the [current status audit](docs/song-editing-audit.md).
+See [coverage](https://github.com/whitlockjc/m8-ts/blob/main/docs/coverage.md) and the [current status audit](https://github.com/whitlockjc/m8-ts/blob/main/docs/song-editing-audit.md).
 
-The [archived README](docs/history/reader-readme-before-reconciliation.md)
+The [archived README](https://github.com/whitlockjc/m8-ts/blob/main/docs/history/reader-readme-before-reconciliation.md)
 preserves the chronological fixture findings and former API examples. Historical
 examples are not supported package-root APIs. Canonical schemas and firmware
 observations remain in `m8-lib`; this documentation does not establish new
@@ -256,8 +264,8 @@ Maintenance audits remain repository documents, outside the site's primary navig
 
 Keep all public exports documented and retain executable examples, local-link
 checks, and the 384 KiB / 9,000-element per-page budgets. See the
-[authoring-input audit](docs/authoring-input-audit.md) and
-[Song editing audit](docs/song-editing-audit.md) for evidence and review history.
+[authoring-input audit](https://github.com/whitlockjc/m8-ts/blob/main/docs/authoring-input-audit.md) and
+[Song editing audit](https://github.com/whitlockjc/m8-ts/blob/main/docs/song-editing-audit.md) for evidence and review history.
 
 ### Heading Style
 
@@ -294,17 +302,17 @@ documentation only, not TypeScript declarations or runtime behavior.
 ## Default Data Foundation
 
 The build verifies canonical YAML default objects and packages their generated
-JSON privately. See [the constructor defaults review](docs/constructor-defaults-review.md)
+JSON privately. See [the constructor defaults review](https://github.com/whitlockjc/m8-ts/blob/main/docs/constructor-defaults-review.md)
 and [the shared format contract](https://github.com/whitlockjc/m8-lib/blob/3a4cf8a6286ced020b1d8f1051989b52c10629ed/docs/OBJECT_FORMAT.md). Constructors
 complete omitted controls and child objects from those defaults, while validating
 supplied overrides. Version-sensitive constructors still require schema context;
 provided collections retain their fixed size. Reading and copying preserve original
-stored values. JSON/YAML import/export is available through all four typed readers/writers and readM8 with an explicit format option; binary remains the default. See [JSON and YAML Files](docs/file-format-guide.md). Unknown Groove PPQ selectors remain binary-only.
+stored values. JSON/YAML import/export is available through all four typed readers/writers and readM8 with an explicit format option; binary remains the default. See [JSON and YAML Files](https://github.com/whitlockjc/m8-ts/blob/main/docs/file-format-guide.md). Unknown Groove PPQ selectors remain binary-only.
 
 ## Implementing Another Language
 
 Start with the canonical [implementation recipe](https://github.com/whitlockjc/m8-lib/blob/3a4cf8a6286ced020b1d8f1051989b52c10629ed/docs/LANGUAGE_IMPLEMENTATION_RECIPE.md).
-The [prototype handoff](docs/language-porting.md) maps generation, domain behavior
+The [prototype handoff](https://github.com/whitlockjc/m8-ts/blob/main/docs/language-porting.md) maps generation, domain behavior
 and verification to this codebase and identifies the remaining portable-test work.
 
 ## Contributing and License
